@@ -53,7 +53,7 @@ function App() {
 
         const image = canvas.toDataURL("image/png", 1.0);
         const link = document.createElement('a');
-        link.download = 'luminate-web-solutions-poster.png';
+        link.download = 'luminate-web-solutions-poster-arabic.png';
         link.href = image;
         link.click();
       } catch (error) {
@@ -68,11 +68,11 @@ function App() {
   return (
     <div className="app-container">
       <button onClick={handleDownload} className="download-btn">
-        <Download size={24} /> Download Poster (4:5)
+        <Download size={24} /> تحميل الملصق (4:5)
       </button>
 
       <div className="poster-wrapper" style={{ height: 1350 * scale }}>
-        <div className="poster" ref={posterRef} style={{ transform: `scale(${scale})` }}>
+        <div className="poster" ref={posterRef} style={{ transform: `scale(${scale})`, direction: 'rtl', fontFamily: 'Arial, Tahoma, sans-serif' }}>
 
           {/* Background Decorative Grid */}
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, pointerEvents: 'none', zIndex: 0, overflow: 'hidden' }}>
@@ -106,28 +106,19 @@ function App() {
             </div>
 
             {/* Middle Section */}
-            <div className="middle-section" style={{ marginBottom: '15px' }}>
+            <div className="middle-section" style={{ marginBottom: '40px' }}>
               <div className="hero-left" style={{ maxWidth: '50%' }}>
-                <div className="we-build-badge" style={{ fontSize: '16px', padding: '6px 20px', marginBottom: '10px' }}>
-                  GET YOUR WEBSITE TODAY
+                <div className="we-build-badge" style={{ fontSize: '16px', padding: '6px 20px', marginBottom: '16px' }}>
+                  احصل على موقعك الإلكتروني اليوم
                 </div>
-                <h1 style={{ fontSize: '75px', lineHeight: '0.95', fontWeight: 900, color: '#1E293B', textTransform: 'uppercase', marginBottom: '15px', letterSpacing: '-3px' }}>
-                  <span style={{ whiteSpace: 'nowrap' }}>GROW YOUR</span>
-                  <div style={{ height: '75px', margin: '0' }}>
-                    <svg width="100%" height="100" style={{ overflow: 'visible' }}>
-                      <defs>
-                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                          <stop offset="0%" stopColor="#8B5CF6" />
-                          <stop offset="100%" stopColor="#3B82F6" />
-                        </linearGradient>
-                      </defs>
-                      <text x="0" y="65" fill="url(#grad)" style={{ fontSize: '75px', fontWeight: 900, fontFamily: 'Inter, sans-serif', letterSpacing: '-3px' }}>BUSINESS</text>
-                    </svg>
-                  </div>
-                  <span>ONLINE</span>
+                <h1 style={{ fontSize: '65px', lineHeight: '1', fontWeight: 900, color: '#1E293B', marginBottom: '15px', letterSpacing: 'normal', fontFamily: 'Arial, Tahoma, sans-serif' }}>
+                  <span style={{ display: 'block', whiteSpace: 'nowrap', marginBottom: '0px' }}>نمّي عملك</span>
+                  <span style={{ display: 'block', color: '#3B82F6' }}>
+                    على الإنترنت
+                  </span>
                 </h1>
                 <p className="hero-paragraph" style={{ fontSize: '22px', maxWidth: '95%', marginBottom: '0' }}>
-                  We create modern, responsive & SEO-friendly websites that help your business stand out and attract more customers.
+                  نحن ننشئ مواقع إلكترونية حديثة وسريعة الاستجابة وصديقة لمحركات البحث (SEO) تساعد عملك على التميز وجذب المزيد من العملاء.
                 </p>
               </div>
 
@@ -140,18 +131,18 @@ function App() {
                         <img src="/logo.png" alt="Luminate Logo" style={{ height: '18px' }} />
                       </div>
                       <div style={{ display: 'flex', gap: '16px', fontSize: '10px', fontWeight: 700, color: '#475569' }}>
-                        <span style={{ color: '#2563EB' }}>HOME</span>
-                        <span>ABOUT</span>
-                        <span>PORTFOLIO</span>
-                        <span>CONTACT</span>
+                        <span style={{ color: '#2563EB' }}>الرئيسية</span>
+                        <span>من نحن</span>
+                        <span>أعمالنا</span>
+                        <span>اتصل بنا</span>
                       </div>
                     </div>
                     <div style={{ padding: '20px', flex: 1, display: 'flex', background: '#F8FAFC' }}>
-                      <div style={{ flex: 1, paddingRight: '20px' }}>
-                        <div style={{ fontSize: '10px', color: '#3B82F6', fontWeight: 800, marginBottom: '8px' }}>WEB DEVELOPMENT</div>
-                        <div style={{ fontSize: '24px', fontWeight: 900, color: '#1E293B', lineHeight: 1.1, marginBottom: '12px' }}>MODERN <br />DESIGN</div>
-                        <div style={{ fontSize: '9px', color: '#475569', lineHeight: 1.5, marginBottom: '16px' }}>Elevate your brand with stunning, high-performance web experiences.</div>
-                        <div style={{ padding: '8px 16px', background: '#2563EB', color: 'white', fontSize: '9px', fontWeight: 700, borderRadius: '4px', display: 'inline-block' }}>EXPLORE NOW</div>
+                      <div style={{ flex: 1, paddingRight: '0', paddingLeft: '20px' }}>
+                        <div style={{ fontSize: '10px', color: '#3B82F6', fontWeight: 800, marginBottom: '8px' }}>تطوير الويب</div>
+                        <div style={{ fontSize: '24px', fontWeight: 900, color: '#1E293B', lineHeight: 1.1, marginBottom: '12px' }}>تصميم <br />حديث</div>
+                        <div style={{ fontSize: '9px', color: '#475569', lineHeight: 1.5, marginBottom: '16px' }}>ارتقِ بعلامتك التجارية بتجارب ويب مذهلة وعالية الأداء.</div>
+                        <div style={{ padding: '8px 16px', background: '#2563EB', color: 'white', fontSize: '9px', fontWeight: 700, borderRadius: '4px', display: 'inline-block' }}>اكتشف الآن</div>
                       </div>
                       <div style={{ flex: 1, background: '#E2E8F0', borderRadius: '8px', position: 'relative', overflow: 'hidden' }}>
                         <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'linear-gradient(135deg, #3B82F6 0%, #0284C7 100%)', opacity: 0.1 }}></div>
@@ -165,8 +156,8 @@ function App() {
                     <div style={{ position: 'absolute', bottom: '-30px', left: '50%', transform: 'translateX(-50%)', width: '80px', height: '4px', background: '#94A3B8', borderRadius: '0 0 4px 4px', zIndex: 2 }}></div>
                   </div>
                 </div>
-                {/* Monitor Mockup (Behind) */}
-                <div className="device-monitor">
+                {/* Monitor Mockup (Right Behind) */}
+                <div className="device-monitor" style={{ left: 'auto', right: '-40px', transform: 'rotate(4deg)' }}>
                   <div className="device-body" style={{ background: '#F1F5F9', padding: '16px', flexDirection: 'column' }}>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                       <div style={{ background: '#FFFFFF', height: '100px', borderRadius: '8px', border: '1px solid #E2E8F0', padding: '10px' }}>
@@ -181,8 +172,8 @@ function App() {
                   </div>
                 </div>
 
-                {/* Tablet Mockup (Front Right) */}
-                <div className="device-tablet">
+                {/* Tablet Mockup (Front Left) */}
+                <div className="device-tablet" style={{ right: 'auto', left: '-60px', transform: 'translateY(20px) rotate(-5deg)' }}>
                   <div className="device-body" style={{ padding: '0', background: '#FFFFFF', overflow: 'hidden', flexDirection: 'column' }}>
                     {/* Tablet Header */}
                     <div style={{ padding: '10px', borderBottom: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -197,11 +188,11 @@ function App() {
                     </div>
                     {/* Tablet Hero Area */}
                     <div style={{ padding: '8px', flex: 1, display: 'flex', flexDirection: 'column', background: '#F8FAFC' }}>
-                      <div style={{ fontSize: '8px', color: '#3B82F6', fontWeight: 800, marginBottom: '4px', textAlign: 'center' }}>WEB DEVELOPMENT</div>
-                      <div style={{ fontSize: '16px', fontWeight: 900, color: '#1E293B', lineHeight: 1.1, marginBottom: '4px', textAlign: 'center' }}>MODERN <br />DESIGN</div>
-                      <div style={{ fontSize: '7px', color: '#475569', lineHeight: 1.5, marginBottom: '6px', textAlign: 'center' }}>Elevate your brand with stunning web experiences.</div>
+                      <div style={{ fontSize: '8px', color: '#3B82F6', fontWeight: 800, marginBottom: '4px', textAlign: 'center' }}>تطوير الويب</div>
+                      <div style={{ fontSize: '16px', fontWeight: 900, color: '#1E293B', lineHeight: 1.1, marginBottom: '4px', textAlign: 'center' }}>تصميم <br />حديث</div>
+                      <div style={{ fontSize: '7px', color: '#475569', lineHeight: 1.5, marginBottom: '6px', textAlign: 'center' }}>ارتقِ بعلامتك التجارية بتجارب ويب مذهلة.</div>
 
-                      <div style={{ alignSelf: 'center', padding: '4px 10px', background: '#2563EB', color: 'white', fontSize: '6px', fontWeight: 700, borderRadius: '4px', marginBottom: '8px' }}>EXPLORE NOW</div>
+                      <div style={{ alignSelf: 'center', padding: '4px 10px', background: '#2563EB', color: 'white', fontSize: '6px', fontWeight: 700, borderRadius: '4px', marginBottom: '8px' }}>اكتشف الآن</div>
 
                       {/* Tablet Graphic Area */}
                       <div style={{ height: '70px', width: '100%', background: '#E2E8F0', borderRadius: '6px', position: 'relative', overflow: 'hidden' }}>
@@ -218,34 +209,34 @@ function App() {
             </div>
 
             {/* Services Grid (Outside Middle Section) */}
-            <div className="services-section" style={{ marginTop: '0', marginBottom: '20px' }}>
-              <div className="left-services-title" style={{ display: 'inline-block', fontSize: '22px', padding: '6px 20px', marginBottom: '16px' }}>CORE SERVICES</div>
+            <div className="services-section" style={{ marginTop: '0px', marginBottom: '30px' }}>
+              <div className="left-services-title" style={{ display: 'inline-block', fontSize: '22px', padding: '6px 20px', marginBottom: '16px' }}>الخدمات الأساسية</div>
               <div className="services-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px', marginTop: '0' }}>
-                <div className="left-service-item" style={{ fontSize: '22px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><Palette size={22} /></div> Website Design & Redesign</div>
-                <div className="left-service-item" style={{ fontSize: '22px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><SearchCode size={22} /></div> SEO Optimization</div>
-                <div className="left-service-item" style={{ fontSize: '22px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><Globe size={22} /></div> Hosting & Server Management</div>
-                <div className="left-service-item" style={{ fontSize: '22px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><CheckCircle2 size={22} /></div> SSL & Website Security</div>
-                <div className="left-service-item" style={{ fontSize: '22px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><Wrench size={22} /></div> Maintenance & Support</div>
-                <div className="left-service-item" style={{ fontSize: '22px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><Mail size={22} /></div> Business Email Setup</div>
+                <div className="left-service-item" style={{ fontSize: '26px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><Palette size={22} /></div> تصميم وإعادة تصميم المواقع</div>
+                <div className="left-service-item" style={{ fontSize: '26px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><SearchCode size={22} /></div> تحسين محركات البحث (SEO)</div>
+                <div className="left-service-item" style={{ fontSize: '26px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><Globe size={22} /></div> الاستضافة وإدارة الخوادم</div>
+                <div className="left-service-item" style={{ fontSize: '26px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><CheckCircle2 size={22} /></div> أمان الموقع و SSL</div>
+                <div className="left-service-item" style={{ fontSize: '26px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><Wrench size={22} /></div> الصيانة والدعم</div>
+                <div className="left-service-item" style={{ fontSize: '26px' }}><div className="icon-wrapper" style={{ padding: '6px' }}><Mail size={22} /></div> إعداد البريد الإلكتروني للأعمال</div>
               </div>
             </div>
 
             {/* Industries Area Redesign */}
-            <div style={{ width: '100%', marginBottom: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-              <div style={{ fontSize: '32px', fontWeight: 900, color: '#1E293B', marginBottom: '10px', letterSpacing: '1px', textTransform: 'uppercase' }}>
-                <span style={{ color: '#2563EB' }}>We Build Websites</span> For
+            <div style={{ width: '100%', marginTop: '0px', marginBottom: '30px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <div style={{ fontSize: '32px', fontWeight: 900, color: '#1E293B', marginBottom: '15px' }}>
+                <span style={{ color: '#2563EB' }}>نحن نبني مواقع لـ</span>
               </div>
               <div style={{
                 display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', width: '100%', background: 'white', padding: '15px', borderRadius: '24px',
                 border: '2px solid #E2E8F0', boxShadow: '0 8px 20px rgba(0,0,0,0.04)'
               }}>
                 {[
-                  { name: 'Healthcare & Education', icon: <Activity size={45} /> },
-                  { name: 'Real Estate & Logistics', icon: <Building2 size={45} /> },
-                  { name: 'Travel & Tourism', icon: <Plane size={45} /> },
-                  { name: 'Media & Entertainment', icon: <Images size={45} /> },
-                  { name: 'E-Commerce Retail', icon: <ShoppingCart size={45} /> },
-                  { name: 'Business Services', icon: <Briefcase size={45} /> },
+                  { name: 'الرعاية الصحية والتعليم', icon: <Activity size={45} /> },
+                  { name: 'العقارات والخدمات اللوجستية', icon: <Building2 size={45} /> },
+                  { name: 'السفر والسياحة', icon: <Plane size={45} /> },
+                  { name: 'الإعلام والترفيه', icon: <Images size={45} /> },
+                  { name: 'التجارة الإلكترونية والتجزئة', icon: <ShoppingCart size={45} /> },
+                  { name: 'خدمات الأعمال', icon: <Briefcase size={45} /> },
                 ].map((item, idx) => (
                   <div key={idx} style={{
                     display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: '20px',
@@ -258,7 +249,7 @@ function App() {
                     }}>
                       {item.icon}
                     </div>
-                    <div style={{ fontSize: '28px', fontWeight: 800, color: '#1E293B', lineHeight: '1.15', textAlign: 'left' }}>
+                    <div style={{ fontSize: '25px', fontWeight: 800, color: '#1E293B', lineHeight: '1.15', textAlign: 'right' }}>
                       {item.name}
                     </div>
                   </div>
@@ -274,10 +265,10 @@ function App() {
                 display: 'flex', alignItems: 'stretch', justifyContent: 'center', gap: '30px', boxShadow: '0 8px 25px rgba(0,0,0,0.05)'
               }}>
                 <div style={{ 
-                  fontSize: '32px', color: '#1E293B', fontWeight: 900, letterSpacing: '1px', textTransform: 'uppercase',
-                  borderRight: '3px solid #E2E8F0', paddingRight: '30px', display: 'flex', alignItems: 'center', whiteSpace: 'nowrap'
+                  fontSize: '32px', color: '#1E293B', fontWeight: 900,
+                  borderLeft: '3px solid #E2E8F0', paddingLeft: '30px', display: 'flex', alignItems: 'center', whiteSpace: 'nowrap'
                 }}>
-                  <span style={{ color: '#25D366', marginRight: '8px' }}>CONTACT</span> US ON
+                  <span style={{ color: '#25D366', marginLeft: '8px' }}>اتصل</span> بنا على
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                   <div style={{ width: '72px', height: '72px', background: '#25D366', borderRadius: '50%', display: 'flex', justifyContent: 'center', alignItems: 'center', boxShadow: '0 10px 20px rgba(37, 211, 102, 0.3)', flexShrink: 0 }}>
@@ -285,7 +276,7 @@ function App() {
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
                     </svg>
                   </div>
-                  <div style={{ color: '#1E293B', fontSize: '38px', fontWeight: 900, lineHeight: 1, letterSpacing: '-1px' }}>
+                  <div style={{ color: '#1E293B', fontSize: '38px', fontWeight: 900, lineHeight: 1, letterSpacing: '1px', direction: 'ltr' }}>
                     +971 56 574 4992
                   </div>
                 </div>
@@ -305,16 +296,16 @@ function App() {
                 <div style={{ width: '70px', height: '70px', background: '#3B82F6', borderRadius: '50%', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white', boxShadow: '0 4px 10px rgba(59, 130, 246, 0.3)', flexShrink: 0, position: 'relative', zIndex: 10 }}>
                   <MapPin size={40} />
                 </div>
-                <div style={{ color: '#2563EB', fontSize: '22px', fontWeight: 900, letterSpacing: '1px', textTransform: 'uppercase', background: '#EFF6FF', padding: '4px 15px', borderRadius: '12px', border: '1px solid #BFDBFE', boxShadow: '0 4px 10px rgba(0,0,0,0.03)' }}>
-                  Office Address
+                <div style={{ color: '#2563EB', fontSize: '22px', fontWeight: 900, background: '#EFF6FF', padding: '4px 15px', borderRadius: '12px', border: '1px solid #BFDBFE', boxShadow: '0 4px 10px rgba(0,0,0,0.03)' }}>
+                  عنوان المكتب
                 </div>
               </div>
-              <div style={{ color: '#1E293B', fontSize: '25px', fontWeight: 800, lineHeight: 1.1, marginTop: '10px' }}>
-                203, Golf Park Building, Al Garhud, Dubai, U.A.E
+              <div style={{ color: '#1E293B', fontSize: '23px', fontWeight: 800, lineHeight: 1.2, marginTop: '10px', textAlign: 'right' }}>
+                203، مبنى جولف بارك، القرهود، دبي، الإمارات العربية المتحدة
               </div>
             </div>
             {/* right side */}
-            <div className="footer-strip" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', gap: '10px', padding: '12px 15px', borderRadius: '20px', flexShrink: 0, width: 'auto' }}>
+            <div className="footer-strip" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'flex-start', gap: '10px', padding: '12px 15px', borderRadius: '20px', flexShrink: 0, width: 'auto', direction: 'ltr' }}>
               <div className="footer-strip-item" style={{ fontSize: '20px', display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div className="footer-strip-icon" style={{ width: '35px', height: '35px', background: '#3B82F6', color: 'white', borderRadius: '50%', display: 'flex', justifyContent: 'center', alignItems: 'center', boxShadow: '0 4px 10px rgba(59, 130, 246, 0.3)' }}><Mail size={22} /></div>
                 <div style={{ fontSize: '20px' }}>info@luminatewebsol.com</div>
