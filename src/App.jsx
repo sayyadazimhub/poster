@@ -68,7 +68,8 @@ function App() {
   return (
     <div className="app-container">
       <button onClick={handleDownload} className="download-btn">
-        <Download size={24} /> تحميل الملصق (4:5)
+        <Download size={24} /> Testing
+        {/* <Download size={24} /> تحميل الملصق (4:5) */}
       </button>
 
       <div className="poster-wrapper" style={{ height: 1350 * scale }}>
