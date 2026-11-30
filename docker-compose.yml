@@ -1,8 +1,19 @@
+
+# Define application services
 services:
-  app:
-    build:
-      context: .
-      dockerfile: Dockerfile
+
+  # Frontend application service
+  frontend:
+
+    # Pull the image built and pushed by Jenkins
+    image: azimsayyad/poster-app:${IMAGE_TAG:-latest}
+
+    # Custom container name
+    container_name: poster-app
+
+    # Map EC2 port 3000 to container port 3000
     ports:
       - "3000:3000"
+
+    # Restart automatically unless manually stopped
     restart: unless-stopped
