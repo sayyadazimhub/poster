@@ -4,7 +4,7 @@ pipeline {
 
     environment {
         DOCKERHUB_CREDENTIALS = 'dockerhub-credentials'
-        DOCKERHUB_USERNAME = 'YOUR_DOCKERHUB_USERNAME'
+        DOCKERHUB_USERNAME = 'azimsayyad'
         IMAGE_NAME = 'poster-app'
         IMAGE_TAG = "${BUILD_NUMBER}"
     }
